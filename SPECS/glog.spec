@@ -2,12 +2,14 @@ Name:           glog
 Version:        0.3.5
 Release:        3%{?dist}
 Summary:        A C++ application logging library
-Group:          System Environment/Libraries
 License:        BSD
 URL:            https://github.com/google/glog
 Source0:        https://github.com/google/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
+BuildRequires:  gcc-c++
+BuildRequires:  gcc
 BuildRequires:  autoconf, gflags-devel >= 2.1.0
+BuildRequires:  make
 Requires:       gflags
 Requires:       gflags-devel >= 2.1.0
 
@@ -19,7 +21,6 @@ streams and various helper macros.
 
 %package        devel
 Summary:        Development files for %{name}
-Group:          Development/Libraries
 Requires:       %{name} = %{version}-%{release}
 
 %description    devel
@@ -28,24 +29,20 @@ developing applications that use %{name}.
 
 
 %prep
-%setup -q
+%autosetup
 
 %build
+export CXXFLAGS="-std=c++14 $RPM_OPT_FLAGS"
 autoconf
 %configure --disable-static
-make %{?_smp_mflags}
-
+%make_build
 
 %install
-make install DESTDIR=$RPM_BUILD_ROOT
+%make_install
 find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 rm -rf $RPM_BUILD_ROOT/%{_docdir}/%{name}-%{version}
 
-
-%post -p /sbin/ldconfig
-
-%postun -p /sbin/ldconfig
-
+%ldconfig_scriptlets
 
 %files
 %doc ChangeLog COPYING README
