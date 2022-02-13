@@ -1,6 +1,6 @@
 Name:           glog
 Version:        0.3.5
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A C++ application logging library
 Group:          System Environment/Libraries
 License:        BSD
@@ -60,6 +60,10 @@ rm -rf $RPM_BUILD_ROOT/%{_docdir}/%{name}-%{version}
 
 
 %changelog
+* Fri Feb 11 2022 Jiri Kucera <jkucera@redhat.com> - 0.3.5-4
+- Rebuild for gflags 2.2.2
+  Related: #2035143
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 0.3.5-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
