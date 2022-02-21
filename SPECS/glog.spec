@@ -1,6 +1,6 @@
 Name:           glog
 Version:        0.3.5
-Release:        4%{?dist}
+Release:        4%{?dist}.0.1
 Summary:        A C++ application logging library
 Group:          System Environment/Libraries
 License:        BSD
@@ -60,6 +60,9 @@ rm -rf $RPM_BUILD_ROOT/%{_docdir}/%{name}-%{version}
 
 
 %changelog
+* Mon Feb 21 2022 Johnny Hughes <johnny@centos.org> - 0.3.5-4.0.1
+- rebuild for proper gflags lib link
+
 * Fri Feb 11 2022 Jiri Kucera <jkucera@redhat.com> - 0.3.5-4
 - Rebuild for gflags 2.2.2
   Related: #2035143
