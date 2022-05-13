@@ -1,6 +1,6 @@
 Name:           glog
 Version:        0.3.5
-Release:        5%{?dist}
+Release:        5%{?dist}.0.1
 Summary:        A C++ application logging library
 Group:          System Environment/Libraries
 License:        BSD
